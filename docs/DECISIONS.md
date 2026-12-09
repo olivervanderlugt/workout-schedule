@@ -139,6 +139,24 @@ so a theme is just data. WCAG AA contrast in every theme.
 The code repo is public. Apart from the app title, no name, age, job, location or health
 detail appears in code, docs, commits or test fixtures. Everything says "the user".
 
+### D15. Repository and deploy setup (2026-12-09)
+
+Both repos exist.
+
+- `workout-schedule` - **public**, `main`. `.github/workflows/deploy.yml` runs `npm ci`,
+  `npm test` and `npm run build`, then publishes `dist/` to Pages on every push to `main`.
+  The Pages source is set to **GitHub Actions**. Until the Vite app lands, the run fails at
+  `npm ci` (no `package.json` yet) - expected, not a misconfiguration.
+- `workout-schedule-data` - **private**, `main`, holding `data/state.json` and a README.
+
+Two conservative choices made while setting this up:
+
+- **The seed `state.json` is `{ "schemaVersion": 1 }` and nothing else.** No collections
+  were invented ahead of the store milestone. The loader treats anything absent as empty,
+  so the real shape can be defined in code without needing a migration.
+- **Commits use the GitHub `users.noreply` address**, not the real one, so a public repo's
+  history does not publish an email address (see D14). Set per repo, not globally.
+
 ---
 
 ## Part 2 - ambiguities resolved

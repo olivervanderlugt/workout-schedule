@@ -157,6 +157,33 @@ Two conservative choices made while setting this up:
 - **Commits use the GitHub `users.noreply` address**, not the real one, so a public repo's
   history does not publish an email address (see D14). Set per repo, not globally.
 
+### D16. Toolchain versions, and oxlint instead of ESLint (2026-12-09)
+
+The scaffold came from the current `npm create vite@latest --template react-ts`, which now
+ships **TypeScript 7**, Vite 8 and React 19. Pinned versions: Vite 8.4, TypeScript 7.0,
+React 19.3, Tailwind 4.3 (via `@tailwindcss/vite`), Vitest 5.1, Playwright 1.65.
+`strict: true` is set explicitly in both tsconfigs - the template no longer sets it.
+
+**`npm run lint` runs `oxlint`, not ESLint.** `typescript-eslint` still caps its peer range
+at `typescript >=4.8.4 <6.1.0`, so ESLint cannot parse a TypeScript 7 project without
+either `--legacy-peer-deps` or downgrading the compiler. Downgrading the type-checker to
+suit a linter is the worse trade, and oxlint is the template's own default and a single
+dev dependency. Verified it actually reports violations, not just exit 0.
+
+**Open:** the CLAUDE.md command table still says ESLint. Either that line changes to
+oxlint, or TypeScript gets pinned to 5.x and ESLint comes back. Flagged in the M0 report.
+
+### D17. No router dependency
+
+The fixed stack does not list a router, so hash routing is ~20 lines in `src/ui/router.ts`:
+a pure `parseHash` plus a `useRoute` hook on the `hashchange` event. Unknown and empty
+hashes fall back to Today. `parseHash` is unit-tested; the Playwright smoke test covers
+the reload case that D3 exists for.
+
+Also deliberately absent: `jsdom` and `@testing-library/react`. The engine is pure
+functions (D11), so unit tests run in Vitest's `node` environment. A DOM test environment
+gets added only when a component genuinely needs one.
+
 ---
 
 ## Part 2 - ambiguities resolved

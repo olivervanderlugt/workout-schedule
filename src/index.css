@@ -1,0 +1,10 @@
+@import 'tailwindcss';
+
+/* D13 proper (themes as CSS variables) lands in M7. For now: system dark/light only. */
+@theme {
+  --color-brand: #38bdf8;
+}
+
+html {
+  color-scheme: light dark;
+}

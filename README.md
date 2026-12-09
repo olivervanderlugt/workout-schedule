@@ -26,7 +26,7 @@ repo, and the token is never committed or logged.
 | `npm run build` | Type-check + production build |
 | `npm test` | Vitest unit tests |
 | `npm run e2e` | Playwright mobile smoke test |
-| `npm run lint` | ESLint |
+| `npm run lint` | oxlint (see D16) |
 
 ## Stack
 
